@@ -1,12 +1,15 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class AppService {
+  constructor(private configService: ConfigService) {}
+
   getInfo() {
     return {
-      shop: process.env.SHOP_NAME,
-      currency: process.env.CURRENCY,
-      environment: process.env.NODE_ENV,
+      shop: this.configService.get<string>('SHOP_NAME'),
+      currency: this.configService.get<string>('CURRENCY'),
+      environment: this.configService.get<string>('NODE_ENV'),
       status: 'ok',
     };
   }

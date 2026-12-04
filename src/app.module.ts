@@ -8,9 +8,26 @@ import { MotorcyclesModule } from './motorcycles/motorcycles.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { SalesModule } from './sales/sales.module.js';
 import { UsersModule } from './users/users.module.js';
+import { ConfigModule } from '@nestjs/config';
+import { envValidationSchema } from './config/env.validation.js';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validate: (config) => {
+        const { error, value } = envValidationSchema.validate(config, {
+          abortEarly: false,
+          allowUnknown: true,
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        return value;
+      },
+    }),
     PrismaModule,
     AuthModule,
     UsersModule,
